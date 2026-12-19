@@ -311,3 +311,14 @@ html[lang="en"] .device img { aspect-ratio: 560 / 1184; }
 /* phrase pleine conscience sous la carte du bouton */
 .gesture > .mindful-lead { margin: -32px auto 0; padding: 0 24px 88px; }
 @media (max-width: 480px) { .gesture > .mindful-lead { margin-top: -40px; padding-bottom: 64px; } }
+/* pour qui + questions fréquentes */
+.who { padding-bottom: 88px; }
+.faq { padding-bottom: 88px; }
+.faq .qa { max-width: 720px; margin: 32px auto 0; padding: 0 24px; text-align: left; }
+.faq details { background: var(--paper); border-radius: 18px; padding: 18px 22px; }
+.faq details + details { margin-top: 10px; }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin-top: 10px; color: #424245; line-height: 1.5; }

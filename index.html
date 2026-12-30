@@ -307,7 +307,21 @@
 })();
 </script>
 <!-- Mesure d'audience sans cookie (GoatCounter) -->
-<script src="/toc-glow.js" defer></script>
+<script>
+/* Fond animé : seulement après l'affichage de la page, et si l'appareil suit. Sinon, le dégradé fixe reste. */
+(() => {
+  const c = navigator.connection;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (c && (c.saveData || /2g|3g/.test(c.effectiveType || '')))) return;
+  const lancer = () => {
+    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    if (!gl) return;
+    const libere = gl.getExtension('WEBGL_lose_context'); if (libere) libere.loseContext();
+    const s = document.createElement('script'); s.src = '/toc-glow.js'; document.body.append(s);
+  };
+  const attendre = () => setTimeout(() => window.requestIdleCallback ? requestIdleCallback(lancer, { timeout: 3000 }) : lancer(), 1200);
+  document.readyState === 'complete' ? attendre() : addEventListener('load', attendre);
+})();
+</script>
 <script data-goatcounter="https://toc-app.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

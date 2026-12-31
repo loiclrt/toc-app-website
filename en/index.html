@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="x-default" href="https://toc-app.fr/">
 <link rel="preload" href="/fonts/roobert-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/home.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "toc", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "description": "toc helps you confirm an everyday check once, with a slow, mindful gesture, then move on.", "url": "https://toc-app.fr/en/", "installUrl": "https://apps.apple.com/app/id6762998398", "inLanguage": ["en", "fr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Loïc Lauret"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "toc", "operatingSystem": "iOS, Android", "applicationCategory": "LifestyleApplication", "description": "toc helps you confirm an everyday check once, with a slow, mindful gesture, then move on.", "url": "https://toc-app.fr/en/", "installUrl": "https://apps.apple.com/app/id6762998398", "inLanguage": ["en", "fr"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Loïc Lauret"}}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Skip to content</a>
@@ -52,7 +52,7 @@
       <p class="ocd">Made for checking loops, including OCD checking.</p>
       <div class="stores">
         <a href="https://apps.apple.com/app/id6762998398"><img src="/img/badge-app-store-en.svg" alt="Download toc on the App Store" width="156" height="52"></a>
-        <a class="soon" href="#android"><img src="/img/badge-google-play-en.png" alt="toc on Google Play, coming soon: become an Android tester" width="175" height="52"><span>Coming soon</span></a>
+        <a href="https://play.google.com/store/apps/details?id=com.loiclauret.toc"><img src="/img/badge-google-play-en.png" alt="Get toc on Google Play" width="175" height="52"></a>
       </div>
       <p class="try"><a class="more" href="#geste">Try the gesture</a></p>
     </div>
@@ -168,11 +168,11 @@
   <!-- 6. Android -->
   <section class="tile grad" id="android" data-toc-glow style="padding-bottom:96px">
     <div class="copy reveal">
-      <p class="eyebrow c">Coming soon</p>
-      <h2 class="t-xl">toc is coming to Android.</h2>
-      <p class="sub sm">The Android version is in testing. Have an Android 10 or later?<br>Email us the Gmail address of your Google Play account.</p>
+      <p class="eyebrow c">New</p>
+      <h2 class="t-xl">toc is on Android.</h2>
+      <p class="sub sm">Available on Google Play in Canada, France, Belgium,<br>Switzerland and Luxembourg.</p>
       <div class="cta">
-        <a class="btn fill" href="mailto:contact@toc-app.fr?subject=Android%20tester%20toc">Become a tester</a>
+        <a class="btn fill" href="https://play.google.com/store/apps/details?id=com.loiclauret.toc">Get it on Google Play</a>
         <a class="btn line ig" href="https://www.instagram.com/toc_app/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Follow @toc_app</a>
       </div>
     </div>
@@ -275,6 +275,12 @@
   const attendre = () => setTimeout(() => window.requestIdleCallback ? requestIdleCallback(lancer, { timeout: 3000 }) : lancer(), 1200);
   document.readyState === 'complete' ? attendre() : addEventListener('load', attendre);
 })();
+</script>
+<script>
+/* Sur un téléphone Android, les boutons « Télécharger » ouvrent Google Play. */
+if (/Android/i.test(navigator.userAgent)) document.querySelectorAll('a.dl, a.more, a.btn').forEach(function (a) {
+  if (a.href.indexOf('apps.apple.com') > -1) a.href = 'https://play.google.com/store/apps/details?id=com.loiclauret.toc';
+});
 </script>
 <script data-goatcounter="https://toc-app.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
